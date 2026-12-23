@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickTools India — Free Everyday Tools & Digital Resources</title>
+  <meta name="description" content="Free online utility tools including UPI QR Generator, Image Compressor, EMI & Marks Calculator, Age Calculator, Word Counter, plus curated Digital Products and Deals." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- QRCode.js CDN for real scannable QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <!--
+    GOOGLE ADSENSE HEAD SCRIPT PLACEHOLDER:
+    Once your site is approved for Google AdSense, paste your auto-ads script below:
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tool-tab-active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 4px 14px -2px rgba(5, 150, 105, 0.35);
+    }
+    .ad-slot-box {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(148, 163, 184, 0.08) 10px,
+        rgba(148, 163, 184, 0.08) 20px
+      );
+    }
+    /* Smooth QR canvas centering */
+    .qr-container canvas,
+    .qr-container img {
+      margin: 0 auto;
+      border-radius: 0.5rem;
+    }
+    /* Toast transition */
+    #toast-container {
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      animation: slideIn 0.25s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full px-4 sm:px-0"></div>
+
+  <!-- ================= STICKY TOP NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo / Editable Name -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span id="nav-brand-name" class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">QuickTools India</span>
+          <span id="nav-brand-tagline" class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">Free Tools & Digital Store</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#tools" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Free Tools</a>
+        <a href="#shop" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Digital Shop</a>
+        <a href="#deals" class="px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-emerald-600 dark:hover:text-emerald-400 transition">Deals</a>
+        <button onclick="openOwnerPanel()" class="ml-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white dark:bg-emerald-600 dark:hover:bg-emerald-700 hover:bg-slate-800 transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Owner Panel
+        </button>
+      </nav>
+
+      <!-- Right Controls: Dark Mode & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <!-- Sun Icon -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1">
+      <a href="#tools" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Free Tools</a>
+      <a href="#shop" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Digital Shop</a>
+      <a href="#deals" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Recommended Deals</a>
+      <button onclick="toggleMobileMenu(); openOwnerPanel();" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Open Owner Panel</button>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-100/60 via-transparent to-transparent dark:from-emerald-900/20 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            100% Free & Privacy-First Browser Tools
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Free Everyday Tools & <span class="text-emerald-600 dark:text-emerald-400">Digital Resources</span>
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Generate scannable UPI QR codes, compress images right inside your browser, calculate EMIs & marks, and explore handpicked study packs and creator resources.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#tools" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm shadow-emerald-600/25 transition flex items-center gap-2">
+              Explore Free Tools
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#shop" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm border border-slate-200 dark:border-slate-700 transition">
+              Browse Digital Shop
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">5+</div>
+            <div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white">5 Free Tools</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">No login required</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white">Instant Privacy</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">100% client-side processing</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white">Direct UPI Store</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Instant WhatsApp delivery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT: TOP LEADERBOARD ================= -->
+    <!-- AD SLOT 1: Replace inner div with Google AdSense Display Unit (Responsive) -->
+    <div class="ad-slot-wrapper max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div class="ad-slot-box border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl py-4 px-6 text-center bg-white/60 dark:bg-slate-900/60">
+        <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-slate-500 block mb-1">Advertisement</span>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ad Slot (Top Leaderboard 728×90 / Responsive) — Paste Google AdSense / Ad Network code here</p>
+      </div>
+    </div>
+
+    <!-- ================= FREE UTILITY TOOLS SECTION ================= -->
+    <section id="tools" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Interactive Workspace</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Free Utility Tools</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">All tools run directly in your browser. Nothing is uploaded to any server.</p>
+        </div>
+      </div>
+
+      <!-- Tool Selector Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
+        <button onclick="switchTool('qr')" id="tab-qr" class="tool-tab tool-tab-active shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition flex items-center gap-2">
+          <span>📱</span> UPI & Text QR
+        </button>
+        <button onclick="switchTool('image')" id="tab-image" class="tool-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition flex items-center gap-2">
+          <span>🖼️</span> Image Compressor
+        </button>
+        <button onclick="switchTool('calc')" id="tab-calc" class="tool-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition flex items-center gap-2">
+          <span>🧮</span> EMI & Marks Calc
+        </button>
+        <button onclick="switchTool('age')" id="tab-age" class="tool-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition flex items-center gap-2">
+          <span>🎂</span> Age Calculator
+        </button>
+        <button onclick="switchTool('word')" id="tab-word" class="tool-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-400 transition flex items-center gap-2">
+          <span>📝</span> Word Counter
+        </button>
+      </div>
+
+      <!-- Tool Workspace Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+
+        <!-- TOOL 1: UPI & TEXT QR CODE GENERATOR -->
+        <div id="tool-qr" class="tool-panel">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">UPI & Text QR Code Generator</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Create scannable UPI payment QR codes or regular URL/text QR codes instantly.</p>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+              <button id="qr-mode-upi" onclick="setQrMode('upi')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">UPI Payment QR</button>
+              <button id="qr-mode-text" onclick="setQrMode('text')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Text / URL QR</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="space-y-4">
+              <!-- UPI Inputs -->
+              <div id="qr-upi-fields" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">UPI ID (VPA) *</label>
+                  <input id="qr-upi-id" type="text" placeholder="e.g. yourname@okaxis" value="example@upi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payee / Business Name *</label>
+                  <input id="qr-upi-name" type="text" placeholder="e.g. QuickTools India" value="QuickTools India" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Amount (₹ Optional)</label>
+                    <input id="qr-upi-amount" type="number" min="1" placeholder="e.g. 199" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Note (Optional)</label>
+                    <input id="qr-upi-note" type="text" placeholder="e.g. Order Payment" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text / URL Input -->
+              <div id="qr-text-fields" class="hidden">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Website URL or Text *</label>
+                <textarea id="qr-text-input" rows="4" placeholder="https://example.com or any text message..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">https://quicktools.in</textarea>
+              </div>
+
+              <button onclick="generateToolQR()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+                Generate Scannable QR Code
+              </button>
+            </div>
+
+            <!-- QR Preview Box -->
+            <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-4">
+                <div id="tool-qr-output" class="qr-container w-[200px] h-[200px] flex items-center justify-center text-center text-xs text-slate-400">
+                  Click Generate to create QR
+                </div>
+              </div>
+              <p id="tool-qr-caption" class="text-xs text-slate-500 dark:text-slate-400 mb-4 text-center max-w-xs truncate"></p>
+              <button onclick="downloadToolQR()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:opacity-90 transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download QR (PNG)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: IMAGE COMPRESSOR & RESIZER -->
+        <div id="tool-image" class="tool-panel hidden">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Image Compressor & Resizer</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Reduce JPG, PNG, or WebP file size completely inside your browser with zero quality loss headaches.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Upload & Controls -->
+            <div class="space-y-4">
+              <label id="img-dropzone" for="img-input" class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-emerald-500 cursor-pointer transition text-center">
+                <svg class="w-9 h-9 text-emerald-600 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Click or drag image here</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 mt-1">Supports JPG, PNG, WebP</span>
+                <input id="img-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleImageUpload(event)" />
+              </label>
+
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1.5">
+                    <span>Quality</span>
+                    <span id="img-quality-val" class="text-emerald-600 dark:text-emerald-400">75%</span>
+                  </div>
+                  <input id="img-quality" type="range" min="10" max="100" value="75" oninput="updateImageCompression()" class="w-full accent-emerald-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5">Max Width (px)</label>
+                  <input id="img-max-width" type="number" min="100" max="4000" value="1200" onchange="updateImageCompression()" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+                </div>
+                <button id="btn-download-img" onclick="downloadCompressedImage()" disabled class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition">
+                  Download Compressed Image
+                </button>
+              </div>
+            </div>
+
+            <!-- Side-by-side Preview -->
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold uppercase text-slate-500">Original</span>
+                  <span id="img-orig-size" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">—</span>
+                </div>
+                <div class="flex-1 min-h-[200px] flex items-center justify-center bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                  <img id="img-orig-preview" class="max-h-56 w-auto object-contain hidden" alt="Original preview" />
+                  <span id="img-orig-empty" class="text-xs text-slate-400">No image selected</span>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400">Compressed</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="img-comp-size" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">—</span>
+                    <span id="img-saved-badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white"></span>
+                  </div>
+                </div>
+                <div class="flex-1 min-h-[200px] flex items-center justify-center bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                  <img id="img-comp-preview" class="max-h-56 w-auto object-contain hidden" alt="Compressed preview" />
+                  <span id="img-comp-empty" class="text-xs text-slate-400">Compressed preview</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 3: EMI & MARKS PERCENTAGE CALCULATOR -->
+        <div id="tool-calc" class="tool-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">EMI & Marks Percentage Calculator</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Switch easily between Loan EMI planning and Exam Marks / CGPA calculation.</p>
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+              <button id="calc-mode-emi" onclick="setCalcMode('emi')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">Loan EMI Calculator</button>
+              <button id="calc-mode-marks" onclick="setCalcMode('marks')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">Marks / Percentage</button>
+            </div>
+          </div>
+
+          <!-- EMI Mode -->
+          <div id="calc-emi-panel" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Loan Amount (₹)</label>
+                <input id="emi-amount" type="number" value="500000" min="1000" oninput="calculateEMI()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Annual Interest (%)</label>
+                  <input id="emi-rate" type="number" step="0.1" value="9.5" min="0.1" max="50" oninput="calculateEMI()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tenure</label>
+                  <div class="flex gap-2">
+                    <input id="emi-tenure" type="number" value="5" min="1" oninput="calculateEMI()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                    <select id="emi-tenure-type" onchange="calculateEMI()" class="px-2.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+                      <option value="years">Yrs</option>
+                      <option value="months">Mos</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-5">
+              <div class="text-center pb-4 border-b border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly EMI</p>
+                <p id="emi-monthly" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">₹10,501</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <p class="text-xs text-slate-500">Total Interest</p>
+                  <p id="emi-interest" class="text-lg font-bold text-amber-600 dark:text-amber-400">₹1,30,059</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Total Payable</p>
+                  <p id="emi-total" class="text-lg font-bold text-slate-900 dark:text-white">₹6,30,059</p>
+                </div>
+              </div>
+              <!-- Split Bar -->
+              <div>
+                <div class="w-full h-3 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700 flex">
+                  <div id="emi-bar-principal" class="h-full bg-emerald-600 transition-all duration-300" style="width: 79%"></div>
+                  <div id="emi-bar-interest" class="h-full bg-amber-500 transition-all duration-300" style="width: 21%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-medium text-slate-500 mt-1.5">
+                  <span id="emi-label-principal">● Principal (79%)</span>
+                  <span id="emi-label-interest">● Interest (21%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marks Mode -->
+          <div id="calc-marks-panel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Obtained Marks</label>
+                <input id="marks-obtained" type="number" value="425" min="0" oninput="calculateMarks()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Total Marks</label>
+                <input id="marks-total" type="number" value="500" min="1" oninput="calculateMarks()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 grid grid-cols-3 gap-4 text-center">
+              <div class="col-span-3 pb-4 border-b border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Percentage</p>
+                <p id="marks-percent" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">85.00%</p>
+              </div>
+              <div class="col-span-3 sm:col-span-2">
+                <p class="text-xs text-slate-500">Division / Grade</p>
+                <p id="marks-division" class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">First Division (A+)</p>
+              </div>
+              <div class="col-span-3 sm:col-span-1">
+                <p class="text-xs text-slate-500">Approx CGPA</p>
+                <p id="marks-cgpa" class="text-lg font-bold text-blue-600 dark:text-blue-400 mt-0.5">8.95</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 4: AGE CALCULATOR -->
+        <div id="tool-age" class="tool-panel hidden">
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Exact Age Calculator</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Find your exact age in years, months, days, total days lived, and next birthday countdown.</p>
+          </div>
+          <div class="max-w-md mb-6">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Select Date of Birth</label>
+            <input id="age-dob" type="date" onchange="calculateAge()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div id="age-result" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-center">
+              <p id="age-years" class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">—</p>
+              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Years</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="age-months" class="text-3xl font-extrabold text-slate-900 dark:text-white">—</p>
+              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Months</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="age-days" class="text-3xl font-extrabold text-slate-900 dark:text-white">—</p>
+              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Days</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-center">
+              <p id="age-next" class="text-3xl font-extrabold text-blue-700 dark:text-blue-400">—</p>
+              <p class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Days to Birthday</p>
+            </div>
+          </div>
+          <p id="age-total-days" class="text-sm text-slate-600 dark:text-slate-400 mt-4 font-medium"></p>
+        </div>
+
+        <!-- TOOL 5: WORD & CHARACTER COUNTER -->
+        <div id="tool-word" class="tool-panel hidden">
+          <div class="mb-4">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Word & Character Counter</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Real-time text statistics and quick formatting tools for writers, students, and creators.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="wc-words" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+              <p class="text-[11px] font-semibold text-slate-500">Words</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="wc-chars" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
+              <p class="text-[11px] font-semibold text-slate-500">Characters</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="wc-nospace" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
+              <p class="text-[11px] font-semibold text-slate-500">No Spaces</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="wc-sentences" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</p>
+              <p class="text-[11px] font-semibold text-slate-500">Sentences</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+              <p id="wc-readtime" class="text-2xl font-extrabold text-blue-600 dark:text-blue-400">0s</p>
+              <p class="text-[11px] font-semibold text-slate-500">Read Time</p>
+            </div>
+          </div>
+          <textarea id="wc-textarea" rows="6" oninput="updateWordCount()" placeholder="Type or paste your text here..." class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none mb-3"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="transformText('upper')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">UPPERCASE</button>
+            <button onclick="transformText('lower')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">lowercase</button>
+            <button onclick="transformText('title')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">Title Case</button>
+            <button onclick="transformText('trim')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">Remove Extra Spaces</button>
+            <button onclick="copyWordText()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Copy Text</button>
+            <button onclick="transformText('clear')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400 hover:bg-rose-100 text-xs font-semibold transition">Clear</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT: IN-FEED BANNER ================= -->
+    <!-- AD SLOT 2: Replace inner div with Google AdSense In-Feed / Display Ad -->
+    <div class="ad-slot-wrapper max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+      <div class="ad-slot-box border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl py-5 px-6 text-center bg-white/60 dark:bg-slate-900/60">
+        <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-slate-500 block mb-1">Advertisement</span>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ad Slot (In-Feed Responsive Banner) — Paste Google AdSense / Ad Network code here</p>
+      </div>
+    </div>
+
+    <!-- ================= DIGITAL PRODUCTS & SERVICES STORE ================= -->
+    <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Direct UPI Store</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Digital Products & Services</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Pay directly via UPI and receive instant delivery via WhatsApp.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="shop-filters" class="flex flex-wrap gap-2">
+          <button onclick="filterProducts('All')" class="shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white transition">All</button>
+          <button onclick="filterProducts('Study PDFs')" class="shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition">Study PDFs</button>
+          <button onclick="filterProducts('AI Prompts')" class="shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition">AI Prompts</button>
+          <button onclick="filterProducts('Services')" class="shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition">Services</button>
+        </div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ================= AFFILIATE DEALS SECTION ================= -->
+    <section id="deals" class="bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Handpicked Gear</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Recommended Gear & Deals</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Affordable accessories tested for students, freelancers, and content creators.</p>
+        </div>
+
+        <div id="deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <p class="mt-6 text-xs text-slate-500 dark:text-slate-400 text-center max-w-2xl mx-auto">
+          Disclosure: As an affiliate partner, purchases through these links may earn a small commission at no extra cost to you.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT: FOOTER BANNER ================= -->
+    <!-- AD SLOT 3: Replace inner div with Google AdSense Multiplex / Footer Banner -->
+    <div class="ad-slot-wrapper max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+      <div class="ad-slot-box border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl py-5 px-6 text-center bg-white/60 dark:bg-slate-900/60">
+        <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-slate-500 block mb-1">Advertisement</span>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ad Slot (Footer Banner) — Paste Google AdSense / Ad Network code here</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center sm:text-left">
+        <p class="font-bold text-slate-900 dark:text-white">© <span id="footer-year">2026</span> <span id="footer-brand-name">QuickTools India</span>. All rights reserved.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fast, private, client-side utility tools & digital resources.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <button onclick="openInfoModal('privacy')" class="hover:text-emerald-600 transition">Privacy Policy</button>
+        <button onclick="openInfoModal('terms')" class="hover:text-emerald-600 transition">Terms & Disclaimer</button>
+        <button onclick="openInfoModal('contact')" class="hover:text-emerald-600 transition">Contact / Support</button>
+        <button onclick="openOwnerPanel()" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white transition font-semibold">Owner Setup</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CHECKOUT MODAL (DIGITAL SHOP) ================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span id="co-category" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Category</span>
+          <h3 id="co-title" class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">Product Title</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-4">
+        <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Amount Payable</span>
+        <span id="co-price" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">₹99</span>
+      </div>
+
+      <!-- Auto-generated UPI QR -->
+      <div class="flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 mb-4">
+        <p class="text-xs font-semibold text-slate-500 mb-3">Scan with GPay, PhonePe, Paytm, or BHIM</p>
+        <div id="co-qr-output" class="qr-container w-[170px] h-[170px] flex items-center justify-center bg-white p-2 rounded-xl border border-slate-100"></div>
+        <div class="mt-3 flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl">
+          <span class="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200" id="co-upi-id">example@upi</span>
+          <button onclick="copyOwnerUPI()" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Copy</button>
+        </div>
+      </div>
+
+      <!-- Customer Order Details -->
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Your Name (Optional)</label>
+          <input id="co-cust-name" type="text" placeholder="Enter your name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">UTR / Transaction ID (Optional)</label>
+          <input id="co-utr" type="text" placeholder="e.g. 432198765432" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+
+      <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        Send Order on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= OWNER SETUP PANEL MODAL ================= -->
+  <div id="owner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">No-Code Owner Setup Panel</h3>
+          <p class="text-xs text-slate-500">All changes save automatically in your browser (localStorage).</p>
+        </div>
+        <button onclick="closeOwnerPanel()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex gap-2 overflow-x-auto">
+        <button onclick="switchOwnerTab('brand')" id="otab-brand" class="owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white">1. Brand & Payments</button>
+        <button onclick="switchOwnerTab('products')" id="otab-products" class="owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">2. Manage Products</button>
+        <button onclick="switchOwnerTab('deals')" id="otab-deals" class="owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">3. Affiliate Deals</button>
+        <button onclick="switchOwnerTab('guide')" id="otab-guide" class="owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">4. Launch Guide</button>
+      </div>
+
+      <!-- Tab Body -->
+      <div class="p-6 overflow-y-auto flex-1">
+        <!-- Tab 1: Brand & Payments -->
+        <div id="opanel-brand" class="owner-panel space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Website Brand Name</label>
+              <input id="cfg-brand" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Short Tagline</label>
+              <input id="cfg-tagline" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Owner UPI ID (for Store QR)</label>
+              <input id="cfg-upi" type="text" placeholder="yourname@okaxis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">WhatsApp Number (with country code)</label>
+              <input id="cfg-whatsapp" type="text" placeholder="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono" />
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <p class="text-sm font-semibold">Show Ad Slot Placeholders</p>
+              <p class="text-xs text-slate-500">Toggle OFF when you want a cleaner look before AdSense approval.</p>
+            </div>
+            <input id="cfg-show-ads" type="checkbox" class="w-5 h-5 accent-emerald-600 rounded" />
+          </label>
+
+          <button onclick="saveBrandConfig()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Save Settings</button>
+        </div>
+
+        <!-- Tab 2: Manage Products -->
+        <div id="opanel-products" class="owner-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold">Add New Digital Product</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="new-prod-title" type="text" placeholder="Product Title" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input id="new-prod-price" type="number" placeholder="Price (₹)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <select id="new-prod-cat" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+                <option value="Study PDFs">Study PDFs</option>
+                <option value="AI Prompts">AI Prompts</option>
+                <option value="Services">Services</option>
+              </select>
+              <input id="new-prod-desc" type="text" placeholder="Short description" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <button onclick="addProduct()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Add Product</button>
+          </div>
+          <div id="owner-products-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab 3: Manage Affiliate Deals -->
+        <div id="opanel-deals" class="owner-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <h4 class="text-sm font-bold">Add New Affiliate Deal</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="new-deal-title" type="text" placeholder="Product Name" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input id="new-deal-cat" type="text" placeholder="Category (e.g. Creator Gear)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <input id="new-deal-note" type="text" placeholder="Short highlight / why it's great" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <input id="new-deal-url" type="url" placeholder="https://amazon.in/your-affiliate-link" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <button onclick="addDeal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Add Deal</button>
+          </div>
+          <div id="owner-deals-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab 4: Launch & Earning Guide -->
+        <div id="opanel-guide" class="owner-panel hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 space-y-3 text-sm">
+            <h4 class="font-bold text-emerald-800 dark:text-emerald-300">Quick Launch & Monetization Checklist</h4>
+            <ul class="space-y-2 text-slate-700 dark:text-slate-300 list-disc pl-5">
+              <li><strong>Host for Free:</strong> Upload this HTML file (renamed to <code class="px-1 rounded bg-white/70 dark:bg-slate-800">index.html</code>) to Netlify Drop, GitHub Pages, or Vercel.</li>
+              <li><strong>Set Real Payments:</strong> Enter your real UPI ID and WhatsApp number in Tab 1 so store orders reach you directly.</li>
+              <li><strong>Add Analytics & SEO:</strong> Connect Google Analytics and Google Search Console to track visitors.</li>
+              <li><strong>Apply for Ads & Affiliates:</strong> Once you have consistent daily traffic, apply for Google AdSense and Amazon Associates, then paste your real ad codes into the marked HTML comments.</li>
+            </ul>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-xs font-semibold transition">
+              Reset Demo Data
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEGAL / CONTACT INFO MODAL ================= -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="info-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Information</h3>
+        <button onclick="closeInfoModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    const STORAGE_KEY = 'quicktools_india_state_v1';
+
+    const DEFAULT_STATE = {
+      config: {
+        brandName: 'QuickTools India',
+        tagline: 'Free Tools & Digital Store',
+        upiId: 'example@upi',
+        whatsapp: '919876543210',
+        showAds: true,
+      },
+      products: [
+        {
+          id: 'p1',
+          title: 'Exam Study Notes & Objective PDF Pack',
+          category: 'Study PDFs',
+          price: 99,
+          description: 'Curated chapter-wise revision notes, formulas, and high-yield objective MCQs ready for instant download.',
+        },
+        {
+          id: 'p2',
+          title: '50+ Cinematic AI Image & Video Prompt Pack',
+          category: 'AI Prompts',
+          price: 149,
+          description: 'Copy-paste prompts crafted for realistic portraits, YouTube thumbnails, product shots, and reels.',
+        },
+        {
+          id: 'p3',
+          title: 'Custom Photo Retouching & Thumbnail Design',
+          category: 'Services',
+          price: 199,
+          description: 'Professional color grading, background cleanup, or click-worthy YouTube thumbnail delivered in 24 hours.',
+        },
+        {
+          id: 'p4',
+          title: 'Resume & Project Template Bundle',
+          category: 'Study PDFs',
+          price: 79,
+          description: 'Clean ATS-friendly resume templates and student project report layouts editable in Word & Google Docs.',
+        },
+      ],
+      deals: [
+        {
+          id: 'd1',
+          title: 'Budget Collar Mic for Creators',
+          category: 'Audio Gear',
+          note: 'Crisp voice recording for YouTube videos, reels, and online classes.',
+          url: 'https://www.amazon.in/',
+        },
+        {
+          id: 'd2',
+          title: 'LED Study & Desk Lamp',
+          category: 'Study Setup',
+          note: 'Eye-care rechargeable lamp with adjustable brightness levels.',
+          url: 'https://www.amazon.in/',
+        },
+        {
+          id: 'd3',
+          title: 'Adjustable Mobile Tripod',
+          category: 'Creator Gear',
+          note: 'Lightweight tripod with Bluetooth remote for stable hands-free shoots.',
+          url: 'https://www.amazon.in/',
+        },
+        {
+          id: 'd4',
+          title: 'Affordable 10000mAh Power Bank',
+          category: 'Daily Tech',
+          note: 'Compact fast-charging backup for college, travel, and field work.',
+          url: 'https://www.amazon.in/',
+        },
+      ],
+    };
+
+    let state = loadState();
+    let currentQrMode = 'upi';
+    let currentProductFilter = 'All';
+    let selectedCheckoutProduct = null;
+    let uploadedImageObj = null;
+    let compressedBlobUrl = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            config: { ...DEFAULT_STATE.config, ...(parsed.config || {}) },
+            products: Array.isArray(parsed.products) ? parsed.products : [...DEFAULT_STATE.products],
+            deals: Array.isArray(parsed.deals) ? parsed.deals : [...DEFAULT_STATE.deals],
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    /* ---------- TOAST NOTIFICATIONS ---------- */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-slate-900 text-white dark:bg-slate-700'
+          : 'bg-emerald-600 text-white';
+      el.className = `toast-item px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    /* ---------- DARK MODE ---------- */
+    function initTheme() {
+      const savedTheme = localStorage.getItem('qt_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('qt_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    /* ---------- APPLY BRAND CONFIG ---------- */
+    function applyConfig() {
+      const { brandName, tagline, showAds } = state.config;
+      document.title = `${brandName} — ${tagline}`;
+      document.getElementById('nav-brand-name').textContent = brandName;
+      document.getElementById('nav-brand-tagline').textContent = tagline;
+      document.getElementById('footer-brand-name').textContent = brandName;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      document.querySelectorAll('.ad-slot-wrapper').forEach(el => {
+        el.classList.toggle('hidden', !showAds);
+      });
+    }
+
+    /* ---------- TOOL SWITCHING ---------- */
+    function switchTool(toolId) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tool-${toolId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('tool-tab-active'));
+      document.getElementById(`tab-${toolId}`).classList.add('tool-tab-active');
+    }
+
+    /* ---------- TOOL 1: QR CODE GENERATOR ---------- */
+    function setQrMode(mode) {
+      currentQrMode = mode;
+      const isUpi = mode === 'upi';
+      document.getElementById('qr-upi-fields').classList.toggle('hidden', !isUpi);
+      document.getElementById('qr-text-fields').classList.toggle('hidden', isUpi);
+
+      document.getElementById('qr-mode-upi').className = isUpi
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('qr-mode-text').className = !isUpi
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+    }
+
+    function renderQRCode(containerId, text, size = 190) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        container.innerHTML = '<div class="p-3 text-xs text-rose-500 font-medium text-center">QR library could not load. Please check your internet connection.</div>';
+        return false;
+      }
+      new QRCode(container, {
+        text,
+        width: size,
+        height: size,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M,
+      });
+      return true;
+    }
+
+    function generateToolQR() {
+      let payload = '';
+      let caption = '';
+      if (currentQrMode === 'upi') {
+        const upi = document.getElementById('qr-upi-id').value.trim();
+        const name = document.getElementById('qr-upi-name').value.trim() || 'Merchant';
+        const amount = document.getElementById('qr-upi-amount').value.trim();
+        const note = document.getElementById('qr-upi-note').value.trim();
+        if (!upi) {
+          showToast('Please enter a valid UPI ID', 'error');
+          return;
+        }
+        const params = new URLSearchParams({ pa: upi, pn: name, cu: 'INR' });
+        if (amount && Number(amount) > 0) params.set('am', amount);
+        if (note) params.set('tn', note);
+        payload = `upi://pay?${params.toString()}`;
+        caption = `UPI: ${upi}${amount ? ` • ₹${amount}` : ''}`;
+      } else {
+        payload = document.getElementById('qr-text-input').value.trim();
+        if (!payload) {
+          showToast('Please enter text or a URL', 'error');
+          return;
+        }
+        caption = payload;
+      }
+      if (renderQRCode('tool-qr-output', payload, 190)) {
+        document.getElementById('tool-qr-caption').textContent = caption;
+        showToast('QR code generated!');
+      }
+    }
+
+    function downloadToolQR() {
+      const container = document.getElementById('tool-qr-output');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      if (!canvas && !img) {
+        showToast('Generate a QR code first', 'error');
+        return;
+      }
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : img.src;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'quicktools-qr.png';
+      a.click();
+      showToast('QR PNG downloaded!');
+    }
+
+    /* ---------- TOOL 2: IMAGE COMPRESSOR ---------- */
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      uploadedImageObj = { file, name: file.name, size: file.size };
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImageObj.img = img;
+          document.getElementById('img-orig-preview').src = e.target.result;
+          document.getElementById('img-orig-preview').classList.remove('hidden');
+          document.getElementById('img-orig-empty').classList.add('hidden');
+          document.getElementById('img-orig-size').textContent = formatBytes(file.size);
+          updateImageCompression();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateImageCompression() {
+      const qualityVal = Number(document.getElementById('img-quality').value);
+      document.getElementById('img-quality-val').textContent = `${qualityVal}%`;
+      if (!uploadedImageObj?.img) return;
+
+      const maxWidth = Math.max(100, Number(document.getElementById('img-max-width').value) || 1200);
+      const { img, size: origSize } = uploadedImageObj;
+      let width = img.width;
+      let height = img.height;
+      if (width > maxWidth) {
+        height = Math.round((height * maxWidth) / width);
+        width = maxWidth;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        if (compressedBlobUrl) URL.revokeObjectURL(compressedBlobUrl);
+        compressedBlobUrl = URL.createObjectURL(blob);
+
+        const compImg = document.getElementById('img-comp-preview');
+        compImg.src = compressedBlobUrl;
+        compImg.classList.remove('hidden');
+        document.getElementById('img-comp-empty').classList.add('hidden');
+        document.getElementById('img-comp-size').textContent = formatBytes(blob.size);
+
+        const savedPct = Math.round((1 - blob.size / origSize) * 100);
+        const badge = document.getElementById('img-saved-badge');
+        badge.classList.remove('hidden');
+        badge.textContent = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+        document.getElementById('btn-download-img').disabled = false;
+      }, 'image/jpeg', qualityVal / 100);
+    }
+
+    function downloadCompressedImage() {
+      if (!compressedBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = compressedBlobUrl;
+      a.download = `compressed-${uploadedImageObj?.name?.replace(/\.[^.]+$/, '') || 'image'}.jpg`;
+      a.click();
+      showToast('Compressed image downloaded!');
+    }
+
+    /* Drag & Drop support for Image Compressor */
+    const dropzone = document.getElementById('img-dropzone');
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-emerald-500');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-emerald-500'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-emerald-500');
+      const file = e.dataTransfer.files?.[0];
+      if (file && file.type.startsWith('image/')) {
+        handleImageUpload({ target: { files: [file] } });
+      }
+    });
+
+    /* ---------- TOOL 3: EMI & MARKS CALCULATOR ---------- */
+    function setCalcMode(mode) {
+      const isEmi = mode === 'emi';
+      document.getElementById('calc-emi-panel').classList.toggle('hidden', !isEmi);
+      document.getElementById('calc-marks-panel').classList.toggle('hidden', isEmi);
+
+      document.getElementById('calc-mode-emi').className = isEmi
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+      document.getElementById('calc-mode-marks').className = !isEmi
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+    }
+
+    function fmtINR(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function calculateEMI() {
+      const P = Number(document.getElementById('emi-amount').value) || 0;
+      const annualRate = Number(document.getElementById('emi-rate').value) || 0;
+      const tenureRaw = Number(document.getElementById('emi-tenure').value) || 1;
+      const tenureType = document.getElementById('emi-tenure-type').value;
+      const N = tenureType === 'years' ? tenureRaw * 12 : tenureRaw;
+      const R = annualRate / 12 / 100;
+
+      let emi = 0;
+      if (R === 0) {
+        emi = P / N;
+      } else {
+        emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      }
+      const total = emi * N;
+      const interest = Math.max(0, total - P);
+      const pPct = total > 0 ? Math.round((P / total) * 100) : 100;
+      const iPct = 100 - pPct;
+
+      document.getElementById('emi-monthly').textContent = fmtINR(emi);
+      document.getElementById('emi-interest').textContent = fmtINR(interest);
+      document.getElementById('emi-total').textContent = fmtINR(total);
+      document.getElementById('emi-bar-principal').style.width = `${pPct}%`;
+      document.getElementById('emi-bar-interest').style.width = `${iPct}%`;
+      document.getElementById('emi-label-principal').textContent = `● Principal (${pPct}%)`;
+      document.getElementById('emi-label-interest').textContent = `● Interest (${iPct}%)`;
+    }
+
+    function calculateMarks() {
+      const obtained = Number(document.getElementById('marks-obtained').value) || 0;
+      const total = Math.max(1, Number(document.getElementById('marks-total').value) || 1);
+      const pct = Math.min(100, Math.max(0, (obtained / total) * 100));
+      let division = 'Needs Improvement';
+      if (pct >= 80) division = 'First Division (A+)';
+      else if (pct >= 60) division = 'First Division (A)';
+      else if (pct >= 45) division = 'Second Division (B)';
+      else if (pct >= 33) division = 'Third Division (Pass)';
+      const cgpa = Math.min(10, pct / 9.5).toFixed(2);
+
+      document.getElementById('marks-percent').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('marks-division').textContent = division;
+      document.getElementById('marks-cgpa').textContent = cgpa;
+    }
+
+    /* ---------- TOOL 4: AGE CALCULATOR ---------- */
+    function calculateAge() {
+      const val = document.getElementById('age-dob').value;
+      if (!val) return;
+      const dob = new Date(val + 'T00:00:00');
+      const now = new Date();
+      if (dob > now) {
+        showToast('Date of birth cannot be in the future', 'error');
+        return;
+      }
+
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const totalDays = Math.floor((now - dob) / (1000 * 60 * 60 * 24));
+      let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+        nextBday.setFullYear(now.getFullYear() + 1);
+      }
+      const daysToNext = Math.ceil((nextBday - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / (1000 * 60 * 60 * 24));
+
+      document.getElementById('age-years').textContent = years;
+      document.getElementById('age-months').textContent = months;
+      document.getElementById('age-days').textContent = days;
+      document.getElementById('age-next').textContent = daysToNext;
+      document.getElementById('age-total-days').textContent = `You have lived approximately ${totalDays.toLocaleString('en-IN')} days.`;
+    }
+
+    /* ---------- TOOL 5: WORD COUNTER ---------- */
+    function updateWordCount() {
+      const text = document.getElementById('wc-textarea').value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.length;
+      const noSpace = text.replace(/\s/g, '').length;
+      const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(Boolean).length : 0;
+      const readSeconds = Math.ceil((words / 200) * 60);
+
+      document.getElementById('wc-words').textContent = words;
+      document.getElementById('wc-chars').textContent = chars;
+      document.getElementById('wc-nospace').textContent = noSpace;
+      document.getElementById('wc-sentences').textContent = sentences;
+      document.getElementById('wc-readtime').textContent = readSeconds >= 60 ? `${Math.ceil(readSeconds / 60)}m` : `${readSeconds}s`;
+    }
+
+    function transformText(action) {
+      const el = document.getElementById('wc-textarea');
+      if (action === 'upper') el.value = el.value.toUpperCase();
+      if (action === 'lower') el.value = el.value.toLowerCase();
+      if (action === 'title') {
+        el.value = el.value.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+      if (action === 'trim') el.value = el.value.replace(/\s+/g, ' ').trim();
+      if (action === 'clear') el.value = '';
+      updateWordCount();
+    }
+
+    function copyWordText() {
+      const el = document.getElementById('wc-textarea');
+      if (!el.value) {
+        showToast('Nothing to copy', 'error');
+        return;
+      }
+      el.select();
+      document.execCommand('copy');
+      showToast('Text copied to clipboard!');
+    }
+
+    /* ---------- DIGITAL STORE & CHECKOUT ---------- */
+    function filterProducts(category) {
+      currentProductFilter = category;
+      document.querySelectorAll('.shop-pill').forEach(btn => {
+        const active = btn.textContent.trim() === category;
+        btn.className = active
+          ? 'shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 text-white transition'
+          : 'shop-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition';
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const items = currentProductFilter === 'All'
+        ? state.products
+        : state.products.filter(p => p.category === currentProductFilter);
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-slate-500">No products in this category yet. Add some from the Owner Panel.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <article class="flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 transition">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 mb-3">${escapeHtml(p.category)}</span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(p.title)}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${escapeHtml(p.description)}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xl font-extrabold text-slate-900 dark:text-white">₹${Number(p.price)}</span>
+            <button onclick="openCheckoutModal('${p.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+              Order Now
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openCheckoutModal(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      selectedCheckoutProduct = prod;
+      document.getElementById('co-category').textContent = prod.category;
+      document.getElementById('co-title').textContent = prod.title;
+      document.getElementById('co-price').textContent = `₹${prod.price}`;
+      document.getElementById('co-upi-id').textContent = state.config.upiId;
+      document.getElementById('co-cust-name').value = '';
+      document.getElementById('co-utr').value = '';
+
+      const params = new URLSearchParams({
+        pa: state.config.upiId,
+        pn: state.config.brandName,
+        am: String(prod.price),
+        cu: 'INR',
+        tn: prod.title.slice(0, 30),
+      });
+      renderQRCode('co-qr-output', `upi://pay?${params.toString()}`, 152);
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyOwnerUPI() {
+      const temp = document.createElement('input');
+      temp.value = state.config.upiId;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      showToast('UPI ID copied!');
+    }
+
+    function sendWhatsAppOrder() {
+      if (!selectedCheckoutProduct) return;
+      const name = document.getElementById('co-cust-name').value.trim() || 'Customer';
+      const utr = document.getElementById('co-utr').value.trim() || 'Not provided yet';
+      const phone = (state.config.whatsapp || '').replace(/\D/g, '');
+      const msg = `Hello ${state.config.brandName}! I would like to confirm my order:\n\n` +
+        `• Product: ${selectedCheckoutProduct.title}\n` +
+        `• Price: ₹${selectedCheckoutProduct.price}\n` +
+        `• Name: ${name}\n` +
+        `• UTR / Transaction ID: ${utr}\n\nPlease share my digital delivery. Thanks!`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ---------- AFFILIATE DEALS ---------- */
+    function renderDeals() {
+      const grid = document.getElementById('deals-grid');
+      if (!state.deals.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm text-slate-500">No deals listed yet. Add deals in the Owner Panel.</div>';
+        return;
+      }
+      grid.innerHTML = state.deals.map(d => `
+        <article class="flex flex-col justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 mb-3">${escapeHtml(d.category)}</span>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(d.title)}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${escapeHtml(d.note)}</p>
+          </div>
+          <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer nofollow" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-600 text-white text-xs font-bold text-center transition">
+            Check Best Price ↗
+          </a>
+        </article>
+      `).join('');
+    }
+
+    /* ---------- OWNER SETUP PANEL ---------- */
+    function openOwnerPanel() {
+      document.getElementById('cfg-brand').value = state.config.brandName;
+      document.getElementById('cfg-tagline').value = state.config.tagline;
+      document.getElementById('cfg-upi').value = state.config.upiId;
+      document.getElementById('cfg-whatsapp').value = state.config.whatsapp;
+      document.getElementById('cfg-show-ads').checked = Boolean(state.config.showAds);
+      renderOwnerLists();
+
+      const modal = document.getElementById('owner-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOwnerPanel() {
+      const modal = document.getElementById('owner-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchOwnerTab(tab) {
+      document.querySelectorAll('.owner-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`opanel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.owner-tab').forEach(btn => {
+        const active = btn.id === `otab-${tab}`;
+        btn.className = active
+          ? 'owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white'
+          : 'owner-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+      });
+    }
+
+    function saveBrandConfig() {
+      state.config.brandName = document.getElementById('cfg-brand').value.trim() || 'QuickTools India';
+      state.config.tagline = document.getElementById('cfg-tagline').value.trim() || 'Free Tools & Digital Store';
+      state.config.upiId = document.getElementById('cfg-upi').value.trim() || 'example@upi';
+      state.config.whatsapp = document.getElementById('cfg-whatsapp').value.trim() || '919876543210';
+      state.config.showAds = document.getElementById('cfg-show-ads').checked;
+      saveState();
+      applyConfig();
+      showToast('Brand & payment settings saved!');
+    }
+
+    function renderOwnerLists() {
+      const pList = document.getElementById('owner-products-list');
+      pList.innerHTML = state.products.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="min-w-0">
+            <p class="text-sm font-bold truncate">${escapeHtml(p.title)}</p>
+            <p class="text-xs text-slate-500">${escapeHtml(p.category)} • ₹${Number(p.price)}</p>
+          </div>
+          <button onclick="deleteProduct('${p.id}')" class="shrink-0 px-3 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400 text-xs font-semibold hover:bg-rose-100">Delete</button>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-500">No products added.</p>';
+
+      const dList = document.getElementById('owner-deals-list');
+      dList.innerHTML = state.deals.map(d => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="min-w-0">
+            <p class="text-sm font-bold truncate">${escapeHtml(d.title)}</p>
+            <p class="text-xs text-slate-500 truncate">${escapeHtml(d.category)} • ${escapeHtml(d.url)}</p>
+          </div>
+          <button onclick="deleteDeal('${d.id}')" class="shrink-0 px-3 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-400 text-xs font-semibold hover:bg-rose-100">Delete</button>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-500">No deals added.</p>';
+    }
+
+    function addProduct() {
+      const title = document.getElementById('new-prod-title').value.trim();
+      const price = Number(document.getElementById('new-prod-price').value);
+      const category = document.getElementById('new-prod-cat').value;
+      const description = document.getElementById('new-prod-desc').value.trim() || 'Instant digital delivery via WhatsApp.';
+      if (!title || !price || price <= 0) {
+        showToast('Enter a valid product title and price', 'error');
+        return;
+      }
+      state.products.unshift({ id: 'p' + Date.now(), title, price, category, description });
+      saveState();
+      renderProducts();
+      renderOwnerLists();
+      document.getElementById('new-prod-title').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      showToast('Product added!');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderProducts();
+      renderOwnerLists();
+      showToast('Product deleted', 'info');
+    }
+
+    function addDeal() {
+      const title = document.getElementById('new-deal-title').value.trim();
+      const category = document.getElementById('new-deal-cat').value.trim() || 'Deal';
+      const note = document.getElementById('new-deal-note').value.trim() || 'Recommended pick.';
+      const url = document.getElementById('new-deal-url').value.trim();
+      if (!title || !url) {
+        showToast('Enter a title and valid URL', 'error');
+        return;
+      }
+      state.deals.unshift({ id: 'd' + Date.now(), title, category, note, url });
+      saveState();
+      renderDeals();
+      renderOwnerLists();
+      document.getElementById('new-deal-title').value = '';
+      document.getElementById('new-deal-cat').value = '';
+      document.getElementById('new-deal-note').value = '';
+      document.getElementById('new-deal-url').value = '';
+      showToast('Affiliate deal added!');
+    }
+
+    function deleteDeal(id) {
+      state.deals = state.deals.filter(d => d.id !== id);
+      saveState();
+      renderDeals();
+      renderOwnerLists();
+      showToast('Deal deleted', 'info');
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      applyConfig();
+      renderProducts();
+      renderDeals();
+      openOwnerPanel();
+      showToast('Demo data restored!');
+    }
+
+    /* ---------- PRIVACY / TERMS / CONTACT MODALS ---------- */
+    function openInfoModal(type) {
+      const titleEl = document.getElementById('info-modal-title');
+      const bodyEl = document.getElementById('info-modal-body');
+      const brand = escapeHtml(state.config.brandName);
+      const wa = escapeHtml(state.config.whatsapp);
+
+      if (type === 'privacy') {
+        titleEl.textContent = 'Privacy Policy';
+        bodyEl.innerHTML = `<p>At <strong>${brand}</strong>, your privacy comes first. All utility tools (QR generator, image compressor, calculators, word counter) execute 100% locally in your browser. We do not upload or store your images or personal text on any external server.</p><p>Third-party advertising partners (such as Google AdSense) may use cookies to serve relevant ads based on prior visits. You can manage cookie preferences in your browser settings.</p>`;
+      } else if (type === 'terms') {
+        titleEl.textContent = 'Terms & Disclaimer';
+        bodyEl.innerHTML = `<p>All free tools on <strong>${brand}</strong> are provided "as is" for everyday convenience and educational purposes.</p><p><strong>Affiliate Disclosure:</strong> Some links in the Deals section are affiliate links. If you purchase through them, we may earn a small commission at no extra cost to you.</p>`;
+      } else {
+        titleEl.textContent = 'Contact & Support';
+        bodyEl.innerHTML = `<p>Need help with a digital product order, custom design service, or partnership inquiry?</p><p>Reach out to <strong>${brand}</strong> directly on WhatsApp: <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">+${wa}</span></p><p>Typical response time: Within 2–6 hours.</p>`;
+      }
+
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    /* ---------- INITIALIZE APP ---------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      applyConfig();
+      renderProducts();
+      renderDeals();
+      calculateEMI();
+      calculateMarks();
+      updateWordCount();
+      // Default DOB example (20 years ago)
+      const d = new Date();
+      d.setFullYear(d.getFullYear() - 20);
+      document.getElementById('age-dob').value = d.toISOString().split('T')[0];
+      calculateAge();
+    });
+    window.addEventListener('load', () => {
+      generateToolQR();
+    });
+  </script>
+</body>
+</html>
